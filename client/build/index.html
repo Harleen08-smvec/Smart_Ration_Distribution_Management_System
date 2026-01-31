@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Ration Distribution</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 40px; background: #0f172a; color: #e5e7eb; }
+    .container { max-width: 720px; margin: 0 auto; }
+    .card { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 28px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+    h1 { margin: 0 0 10px; font-size: 28px; }
+    p { margin: 0 0 18px; color: #a1a1aa; }
+    .status { padding: 10px 14px; border-radius: 8px; display: inline-block; }
+    .ok { background: #064e3b; color: #d1fae5; }
+    .err { background: #7f1d1d; color: #fee2e2; }
+    .muted { color: #9ca3af; font-size: 14px; }
+    code { background: #0b1220; padding: 2px 6px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Smart Ration Distribution</h1>
+      <p>This is a temporary page while the frontend is being restored.</p>
+      <div id="apiStatus" class="status muted">Checking API…</div>
+      <p class="muted" style="margin-top:16px">Once the React app is rebuilt, it will appear here. For now, the backend is available under <code>/api</code>.</p>
+    </div>
+  </div>
+  <script>
+    (async function () {
+      try {
+        const res = await fetch('/api/dashboard/stats', { headers: { 'Authorization': 'Bearer invalid' } });
+        document.getElementById('apiStatus').textContent = res.ok ? 'API reachable (auth required)' : 'API reachable (auth required)';
+        document.getElementById('apiStatus').className = 'status ok';
+      } catch (e) {
+        document.getElementById('apiStatus').textContent = 'API not reachable';
+        document.getElementById('apiStatus').className = 'status err';
+      }
+    })();
+  </script>
+</body>
+</html>
